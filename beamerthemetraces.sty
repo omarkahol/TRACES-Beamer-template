@@ -1,0 +1,43 @@
+% ============================================================================
+% Author: Omar Kahol
+% Email: omar.kahol@inria.fr
+% ============================================================================
+
+\mode<all>
+
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+\graphicspath{{beamerthemetraces_img/}}
+
+\RequirePackage{etoolbox} % \patchcmd
+
+% Define commands for customizable user information
+\newcommand{\@name}{Your Name}
+\newcommand{\name}[1]{\renewcommand{\@name}{#1}}
+
+\newcommand{\@institution}{Your Institution}
+\newcommand{\institution}[1]{\renewcommand{\@institution}{#1}}
+
+\newcommand{\@email}{your.email@example.com}
+\newcommand{\email}[1]{\renewcommand{\@email}{#1}}
+
+\useinnertheme{traces}
+\useoutertheme{traces}
+\usecolortheme{traces}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamertemplate{itemize items}[square]
+\setbeamertemplate{itemize subitem}[triangle]
+
+% Set margins.
+\setbeamersize{text margin left=\xshift, text margin right=\xshift}
+\setlength{\leftmargini}{\xshift}
+
+\let\oldtoc\tableofcontents
+\renewcommand{\tableofcontents}[1][]{%
+    \hspace*{0.5\xshift}
+    \begin{minipage}{\textwidth}
+        \oldtoc[#1]
+    \end{minipage}
+}

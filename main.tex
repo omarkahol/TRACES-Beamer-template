@@ -1,0 +1,219 @@
+% ============================================================================
+% Author: Omar Kahol
+% Email: omar.kahol@inria.fr
+% See https://github.com/omarkahol/TRACES-Beamer-template
+% ============================================================================
+
+\documentclass{beamer}
+\usetheme{traces}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+% Customize Information
+\name{Name Surname}
+\institution{Institution}
+\email{mailto@email.com}
+
+% Include Title and Subtitle
+\title{TRACES Beamer Template}
+\subtitle{Comprehensive Usage Examples}
+
+% Table of Contents at the beginning of each section
+\AtBeginSection[]
+{
+  \begin{frame}
+    \frametitle{Table of Contents}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+
+\begin{document}
+
+\begin{frame}
+    \maketitle
+\end{frame}
+
+
+% TABLE OF CONTENTS
+\begin{frame}
+\frametitle{Table of Contents}
+\tableofcontents
+\end{frame}
+
+\section{Text and Lists}
+
+\begin{frame}{Basic Text Formatting}
+    This is normal text in the TRACES template.
+    
+    \vspace{0.5cm}
+    
+    You can use \textbf{bold text}, \textit{italic text}, and \underline{underlined text}.
+    
+    \vspace{0.5cm}
+    
+    \alert{This is alerted text} for emphasis.
+    
+    \vspace{0.5cm}
+    
+    \begin{example}
+        This is example text for demonstrations.
+    \end{example}
+\end{frame}
+
+\begin{frame}{Lists and Itemization}
+    \begin{itemize}
+        \item First level bullet point
+        \item Another first level item
+        \begin{itemize}
+            \item Second level bullet point
+            \item Another second level item
+        \end{itemize}
+        \item Back to first level
+    \end{itemize}
+    
+    \vspace{0.5cm}
+    
+    \begin{enumerate}
+        \item First numbered item
+        \item Second numbered item
+        \begin{enumerate}
+            \item Nested enumeration
+            \item Another nested item
+        \end{enumerate}
+        \item Third numbered item
+    \end{enumerate}
+\end{frame}
+
+\section{Mathematical Content}
+
+\begin{frame}{Equations and Mathematics}
+    Inline math: $E = mc^2$ and $\alpha + \beta = \gamma$
+    
+    \vspace{0.5cm}
+    
+    Display equation:
+    \begin{equation}
+        \int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
+    \end{equation}
+    
+    \vspace{0.3cm}
+    
+    Multiple equations:
+    \begin{align}
+        \nabla \cdot \mathbf{E} &= \frac{\rho}{\epsilon_0} \\
+        \nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t}
+    \end{align}
+\end{frame}
+
+\begin{frame}{Matrix and Advanced Math}
+    Matrix notation:
+    \begin{equation}
+        \mathbf{A} = \begin{bmatrix}
+            a_{11} & a_{12} & a_{13} \\
+            a_{21} & a_{22} & a_{23} \\
+            a_{31} & a_{32} & a_{33}
+        \end{bmatrix}
+    \end{equation}
+    
+    \vspace{0.3cm}
+    
+    System of equations:
+    \begin{equation}
+        \begin{cases}
+            x + y = 5 \\
+            2x - y = 1
+        \end{cases}
+    \end{equation}
+\end{frame}
+
+\section{Tables and Blocks}
+
+\begin{frame}{Tables}
+    Simple table:
+    \begin{table}
+        \centering
+        \begin{tabular}{lcc}
+            \toprule
+            Method & Accuracy (\%) & Time (s) \\
+            \midrule
+            Method A & 95.3 & 0.12 \\
+            Method B & 97.8 & 0.25 \\
+            Method C & 93.1 & 0.08 \\
+            \bottomrule
+        \end{tabular}
+        \caption{Performance comparison of different methods}
+    \end{table}
+\end{frame}
+
+\begin{frame}{Block Examples}
+    \begin{block}{Standard Block}
+        This is a standard block with the TRACES blue color scheme.
+    \end{block}
+    
+    \vspace{0.3cm}
+    
+    \begin{alertblock}{Alert Block}
+        This block highlights important warnings or critical information.
+    \end{alertblock}
+    
+    \vspace{0.3cm}
+    
+    \begin{exampleblock}{Example Block}
+        This block is used for examples and demonstrations.
+    \end{exampleblock}
+\end{frame}
+
+\section{Columns and Layout}
+
+\begin{frame}{Two Column Layout}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{Left Column}
+        \begin{itemize}
+            \item Point one
+            \item Point two
+            \item Point three
+        \end{itemize}
+        
+        \column{0.5\textwidth}
+        \textbf{Right Column}
+        \begin{equation*}
+            f(x) = \sum_{n=0}^{\infty} \frac{f^{(n)}(a)}{n!}(x-a)^n
+        \end{equation*}
+        
+        This demonstrates how to organize content side by side.
+    \end{columns}
+\end{frame}
+
+\begin{frame}{Combining Elements}
+    \begin{columns}
+        \column{0.6\textwidth}
+        \begin{block}{Key Results}
+            \begin{itemize}
+                \item Convergence rate: $O(h^2)$
+                \item Stability condition: $\Delta t < \Delta x^2$
+                \item Error bound: $\|e\| \leq C h^{p+1}$
+            \end{itemize}
+        \end{block}
+        
+        \column{0.4\textwidth}
+        \begin{table}
+            \centering
+            \small
+            \begin{tabular}{cc}
+                \toprule
+                $n$ & Error \\
+                \midrule
+                10 & 1e-2 \\
+                50 & 1e-3 \\
+                100 & 1e-4 \\
+                \bottomrule
+            \end{tabular}
+        \end{table}
+    \end{columns}
+\end{frame}
+
+\end{document}

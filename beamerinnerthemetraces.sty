@@ -1,0 +1,131 @@
+% ============================================================================
+% Author: Omar Kahol
+% Email: omar.kahol@inria.fr
+% ============================================================================
+
+\mode<presentation>
+
+\setlength{\parindent}{0cm}
+% Background.
+\defbeamertemplate*{background}{traces}{
+    % Titlepage.
+    \ifnum\c@framenumber=0
+        \begin{tikzpicture}[overlay, remember picture]
+            \node (foot) at (current page.south) [anchor=south, minimum width=\paperwidth, minimum height=0.75\paperheight, fill=blueTraces] {};
+            \node at (foot.north) [anchor=south, inner sep=0cm] {
+                
+                    \includegraphics[width=\paperwidth]{beamerthemetraces_img/traces_background.pdf}
+            };
+            \node at ([shift={(0, -0.1)}] foot.north) {\includegraphics[width=\paperwidth]{decoration.pdf}};
+        \end{tikzpicture}
+    \else
+        \begin{tikzpicture}[overlay, remember picture]
+            \node (head) at (current page.north) [anchor=north, minimum width=\paperwidth, minimum height=0.1835\paperheight, fill=blueTraces] {};
+            \node at ([shift={(0, 0.1)}] head.south) {\includegraphics[width=\paperwidth]{decoration.pdf}};
+            \node (foot) at (current page.south) [anchor=south, minimum width=\paperwidth, minimum height=0.105\paperheight, fill=blueTraces] {};
+        \end{tikzpicture}
+    \fi
+}
+
+% Only footer background.
+\defbeamertemplate*{background}{footer}{
+    \begin{tikzpicture}[overlay, remember picture]
+    \node (foot) at (current page.south) [anchor=south, minimum width=\paperwidth, minimum height=0.105\paperheight] {};
+    \end{tikzpicture}
+}
+
+% Title page.
+\defbeamertemplate*{title page}{traces}[1][]
+{
+    \color{white}
+    \vspace{2cm}
+       
+    
+    \begin{minipage}[t][\baselineskip]{\paperwidth}
+        {\Large\bf \inserttitle}
+    \end{minipage}
+    \\[\baselineskip]
+    \begin{minipage}[t][\baselineskip]{\paperwidth}
+        {\large \insertsubtitle}
+    \end{minipage}
+
+    \begin{minipage}[b][4cm][c]{\paperwidth}
+
+      \begin{tikzpicture}[overlay]
+            \node (msca) at ([shift={(-0.5\xshift, 0)}] current page.south west) [anchor=west, inner sep=0pt]
+            {
+                {\tiny Marie Skłodowska-Curie actions (MSCA)}
+            };
+
+            \node (traces) at ([shift={(0,0)}] msca.south west) [anchor=north west, inner sep=0pt]{\tiny Doctoral Network (DN) Joint Doctorate (JD)};
+
+            \node (website) at ([shift={(0,0)}] traces.south west) [anchor=north west, inner sep=0pt]{\tiny \href{www.traces-project.eu}{TRACEs project (website)}};
+
+            \node (name) at ([shift={(-1.5\xshift, 0.5
+            )}] current page.south east) [anchor= south east, inner sep=0pt]{\small \@name};
+            \node (logoecole) at ([shift={(0, 0)}] name.south east) [anchor=north east, inner sep=0pt]{\@institution};
+            \node  at ([shift={(0, 0)}] logoecole.south east) [anchor=north east, inner sep=0pt]{\href{mailto:\@email}{\@email}};
+            \end{tikzpicture}
+      
+      \end{minipage}
+    
+    \vfill
+
+    \begin{minipage}[b][1cm][c]{\paperwidth}
+            \begin{tikzpicture}[overlay, remember picture]
+            \node at ([shift={(-0.01, 0.5)}] current page.south west) [anchor=west, inner sep=0pt]
+            {
+                {\includegraphics[height=1cm]{beamerthemetraces_img/msca-logo.jpg}}
+            };
+
+             \node at ([shift={(4.5\xshift, 0.5)}] current page.south west) [anchor=west, inner sep=0pt]
+            { \color{white}
+                \small MSCA DN JD TRACES - 101072551
+            };
+            
+            \node at ([shift={(0.01, 0.5)}] current page.south east) [anchor=east, inner sep=0pt]
+            {
+                \includegraphics[height=1.1cm]{beamerthemetraces_img/traces-logo.pdf}
+            };
+            \end{tikzpicture}
+    \end{minipage}
+
+    \hfill
+    
+    \vfill
+    
+    \addtocounter{framenumber}{-1}
+}
+
+% Table of Contents.
+\setbeamertemplate{section in toc}[circle]
+\setbeamertemplate{subsection in toc}{\leavevmode \leftskip=0.7em {\color{blueTraces} $\bullet$} \hskip1pt \inserttocsubsection\par}  
+
+% Section page.
+\defbeamertemplate*{section page}{traces}{
+    \begin{tikzpicture}[overlay, remember picture]
+        \node (foot) at (current page.south) [anchor=south, minimum width=\paperwidth, minimum height=0.4415\paperheight, fill=blueTraces] {};
+        \node at ([shift={(0, -0.1)}] foot.north) {\includegraphics[width=\paperwidth]{decoration.pdf}};
+        \path let \p1 = ([shift={(0, 0.105\paperheight+0.25)}] current page.south west), \p2 = (current page.east) in (\x1, \y1) edge [white, line width=0.5] (\x2, \y1);
+        \node at ([shift={(\xshift, 3.5)}] current page.south west) [anchor=north west, inner sep=0pt, text width=\textwidth]
+        {
+            {\color{white}\Large\bf \insertsection}
+        };
+    \end{tikzpicture}
+}
+\setbeamertemplate{section page}[traces]
+
+
+% Subsection page.
+\defbeamertemplate*{subsection page}{traces}{
+    \begin{tikzpicture}[overlay, remember picture]
+    \node (foot) at (current page.south) [anchor=south, minimum width=\paperwidth, minimum height=0.4415\paperheight, fill=blueTraces] {};
+    \node at ([shift={(0, -0.1)}] foot.north) {\includegraphics[width=\paperwidth]{decoration.pdf}};
+    \path let \p1 = ([shift={(0, 0.105\paperheight+0.25)}] current page.south east), \p2 = (current page.west) in (\paperwidth,\y1) edge [white, line width=0.5] (\x2,\y1);
+    \node at ([shift={(\xshift, 3.5)}] current page.south west) [anchor=north west, inner sep=0pt, text width=\textwidth]
+    {
+        {\color{white}\Large\bf \insertsubsection}
+    };
+    \end{tikzpicture}
+}
+\setbeamertemplate{subsection page}[traces]
